@@ -1,0 +1,16 @@
+.build/
+.swiftpm/
+.bsp/
+xtool/
+core-checks
+*.ipa
+.env
+.DS_Store
+*.mobileprovision
+__pycache__/
+brandkit/concepts/
+brandkit/shubz-concepts/
+brandkit/reviews/
+brandkit/*.html
+brandkit/*.png
+brandkit/*.json

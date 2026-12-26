@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InstaGrab — Native SwiftUI Media Saver &amp; Offline Library for iPhone</title>
+    <meta
+      name="description"
+      content="Share. Preview. Save. Keep. Native SwiftUI iPhone app &amp; Share Extension built with xtool. Save authorized Instagram Reels, photos, and multi-slide carousels to your offline Library and Photos."
+    />
+    <meta name="author" content="Shubz World (@theshubzworld)" />
+    <link rel="icon" type="image/png" href="./assets/icon-256.png" />
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://theshubzworld.github.io/InstaGrab-iOS/" />
+    <meta property="og:title" content="InstaGrab — Native SwiftUI Media Saver for iPhone" />
+    <meta
+      property="og:description"
+      content="Share. Preview. Save. Keep. Native iOS 17+ SwiftUI app &amp; Share Extension with Quick Grab, carousel selection, offline Library, and Keychain-isolated BYOK."
+    />
+    <meta property="og:image" content="https://theshubzworld.github.io/InstaGrab-iOS/assets/og-banner.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="InstaGrab — Open-Source iOS Media Saver" />
+    <meta name="twitter:image" content="https://theshubzworld.github.io/InstaGrab-iOS/assets/og-banner.png" />
+
+    <link rel="canonical" href="https://theshubzworld.github.io/InstaGrab-iOS/" />
+    <script>
+      try {
+        const saved = localStorage.getItem('instagrab-site-theme');
+        const theme = saved === 'light' ? 'paper' : saved;
+        if (['paper', 'matcha', 'dark', 'espresso'].includes(theme)) {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch { /* works without storage */ }
+    </script>
+    <link rel="stylesheet" href="./styles.css?v=1" />
+  </head>
+  <body>
+    <div class="clapper-ribbon" aria-hidden="true"></div>
+
+    <!-- 1. STICKY HEADER -->
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="#top" class="brand" aria-label="InstaGrab Home">
+          <img src="./assets/mark.svg" alt="" class="brand-mark" width="34" height="34" />
+          <span>Insta<span class="brand-accent">Grab</span></span>
+        </a>
+
+        <button type="button" class="menu-toggle btn btn-secondary btn-sm" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+          Menu
+        </button>
+
+        <nav id="site-nav" class="nav-links" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#themes">Themes</a>
+          <a href="#workflow">Workflow</a>
+          <a href="#compare">Compare</a>
+          <a href="#build">Build</a>
+          <a href="#more-apps">More Apps</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="theme-switcher" role="group" aria-label="Theme Switcher">
+            <button type="button" class="theme-dot active" data-set-theme="paper" title="Warm Paper"></button>
+            <button type="button" class="theme-dot" data-set-theme="matcha" title="Matcha Cream"></button>
+            <button type="button" class="theme-dot" data-set-theme="dark" title="Carbon Dark"></button>
+            <button type="button" class="theme-dot" data-set-theme="espresso" title="Midnight Espresso"></button>
+          </div>
+          <a
+            href="https://github.com/theshubzworld/InstaGrab-iOS"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-secondary btn-sm"
+          >
+            <span class="btn-text-hide">GitHub</span>
+          </a>
+          <a href="#build" class="btn btn-primary btn-sm">
+            Get InstaGrab <span class="btn-text-hide" data-latest-version>v1.0.1</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- 2. SPLIT HERO -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="pulse-dot"></span>
+              iOS 17+ · SwiftUI + Share Extension · BYOK
+            </div>
+            <h1>
+              Share. Preview.<br />
+              <span class="accent">Save. Keep.</span>
+            </h1>
+            <p class="hero-sub">
+              A native iPhone app and Share Extension built with SwiftUI and <code>xtool</code>.
+              Save authorized Instagram Reels, photos, and multi-slide carousels directly to an
+              offline Library and Photos — zero ads, zero proxy servers, zero account login.
+            </p>
+            <div class="hero-actions">
+              <a href="#build" class="btn btn-primary">
+                Build &amp; Sideload
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14" />
+                  <path d="m19 12-7 7-7-7" />
+                </svg>
+              </a>
+              <a
+                href="https://github.com/theshubzworld/InstaGrab-iOS"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-secondary"
+              >
+                View Source on GitHub
+              </a>
+            </div>
+            <div class="release-meta">
+              <span>iOS 17+ Native</span>
+              <span data-repo-stars>Open Source · BYOK</span>
+              <span>Keychain Isolated</span>
+              <span>Apache 2.0</span>
+            </div>
+            <p class="hero-note">
+              Save only media you own or have permission to download. Metadata uses your own
+              RapidAPI key in Keychain; media downloads directly over HTTPS.
+            </p>
+          </div>
+
+          <!-- Interactive Studio Monitor -->
+          <div class="studio-monitor" aria-label="Interactive InstaGrab preview">
+            <div class="monitor-chrome">
+              <span class="tl red"></span>
+              <span class="tl yellow"></span>
+              <span class="tl green"></span>
+              <span class="monitor-title">instagrab.app · iOS 17+</span>
+            </div>
+
+            <div class="monitor-stage">
+              <div class="sim-header">
+                <span class="sim-label">Interactive Preview</span>
+                <span id="simRadar" class="sim-radar ok">1080p MP4 · Ready</span>
+              </div>
+
+              <input id="simInput" class="sim-input" type="text" readonly aria-label="Sample link or mode" />
+
+              <div class="sim-bar" role="group" aria-label="InstaGrab modes">
+                <button type="button" class="sim-pill active" data-sim="reel">Reel</button>
+                <button type="button" class="sim-pill" data-sim="carousel">Carousel</button>
+                <button type="button" class="sim-pill" data-sim="share">Share Sheet</button>
+                <button type="button" class="sim-pill" data-sim="library">Library</button>
+              </div>
+
+              <div id="simDrawer" class="sim-drawer"></div>
+            </div>
+
+            <div class="monitor-dock" role="tablist" aria-label="Preview modes">
+              <button type="button" class="dock-tab active" data-mode="reel">Direct Reel</button>
+              <button type="button" class="dock-tab" data-mode="carousel">Slide Picker</button>
+              <button type="button" class="dock-tab" data-mode="share">Quick Grab</button>
+              <button type="button" class="dock-tab" data-mode="library">Offline Viewer</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 5-CARD METRICS STRIP -->
+      <section class="metrics-strip">
+        <div class="container metrics-grid">
+          <div class="metric-card">
+            <div class="metric-value">1-Tap</div>
+            <div class="metric-label">Share Sheet Grab</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">100%</div>
+            <div class="metric-label">Offline Library</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">Keychain</div>
+            <div class="metric-label">API Key Isolation</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">0 Ads</div>
+            <div class="metric-label">No Web Popups</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">iOS 17+</div>
+            <div class="metric-label">SwiftUI + xtool</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 6-CARD FEATURES GRID -->
+      <section id="features" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">Core Capabilities</span>
+            <h2>Built for speed, privacy, and real offline keeping</h2>
+            <p>
+              Skip ad-ridden web downloaders and sketchy shortcuts. InstaGrab runs natively on your
+              iPhone with clean App Group background downloads and zero third-party proxies.
+            </p>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature-card">
+              <span class="feature-tag">Share Extension</span>
+              <h3>Quick Grab from Instagram</h3>
+              <p>
+                Tap Share → More → InstaGrab right inside Instagram. Enable Quick Grab to queue
+                single Reels immediately without leaving the feed.
+              </p>
+              <ul class="feature-bullets">
+                <li>Shared App Group background URLSession</li>
+                <li>Albums always show slide picker first</li>
+                <li>Duplicate detection prevents double files</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-tag">Carousels</span>
+              <h3>Selective Slide Picker</h3>
+              <p>
+                Preview mixed photo + video carousels before downloading. Pick only the slides you
+                want or grab the entire album in one tap.
+              </p>
+              <ul class="feature-bullets">
+                <li>Per-slide photo &amp; video badges</li>
+                <li>Select all / clear all toggles</li>
+                <li>Expandable caption reader &amp; share</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-tag">Offline Library</span>
+              <h3>Grid, List &amp; Filmstrip Viewer</h3>
+              <p>
+                Every saved item stays in a fast local Library with instant thumbnails, search,
+                favourites, and full offline playback.
+              </p>
+              <ul class="feature-bullets">
+                <li>All, Videos, Photos &amp; Star filters</li>
+                <li>Pinch &amp; double-tap zoom for photos</li>
+                <li>Auto-pause video when swiping slides</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-tag">Photos &amp; Files</span>
+              <h3>Add-Only Photos Export</h3>
+              <p>
+                Uses iOS's privacy-first <code>.addOnly</code> Photos permission — InstaGrab can
+                export your saves without ever reading your Camera Roll.
+              </p>
+              <ul class="feature-bullets">
+                <li>Automatic or manual Photos export</li>
+                <li>Share original files straight to Files</li>
+                <li>Deleting locally keeps Photos copies safe</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-tag">Explore</span>
+              <h3>Creator Posts &amp; Reels</h3>
+              <p>
+                Browse public Posts and Reels by username with smooth cursor pagination when you
+                need to archive your own creator catalog.
+              </p>
+              <ul class="feature-bullets">
+                <li>Switch between Posts &amp; Reels feeds</li>
+                <li>Paginated cursor loading</li>
+                <li>Back navigation retraces tab history</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-tag">Security</span>
+              <h3>Zero-Proxy Keychain BYOK</h3>
+              <p>
+                Your RapidAPI key lives strictly in iOS Keychain and is only sent to RapidAPI over
+                HTTPS — never to media CDNs or intermediate servers.
+              </p>
+              <ul class="feature-bullets">
+                <li><code>kSecAttrAccessibleWhenUnlockedThisDeviceOnly</code></li>
+                <li>Direct HTTPS CDN downloads</li>
+                <li>Offline Swift unit test suite included</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 4-THEME SHOWCASE -->
+      <section id="themes" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">Shubz World Studio Themes</span>
+            <h2>4-Theme Website + Native Dark-First iOS App</h2>
+            <p>
+              Try all 4 Shubz World studio palettes right here on this page. Inside iOS, InstaGrab
+              runs in a focused dark-first canvas so photos and Reels pop without glare.
+            </p>
+          </div>
+
+          <div class="swatch-grid" role="group" aria-label="Site Theme Swatches">
+            <button type="button" class="swatch-btn active" data-swatch-theme="paper">
+              <span class="swatch-dot" style="background:#fbf8f3;border-color:#181920;"></span>
+              <div>
+                <strong>Warm Paper</strong>
+                <small>#FBF8F3 · Editorial studio</small>
+              </div>
+            </button>
+            <button type="button" class="swatch-btn" data-swatch-theme="matcha">
+              <span class="swatch-dot" style="background:#f5f9f3;border-color:#16221b;"></span>
+              <div>
+                <strong>Matcha Cream</strong>
+                <small>#F5F9F3 · Soft botanical</small>
+              </div>
+            </button>
+            <button type="button" class="swatch-btn" data-swatch-theme="dark">
+              <span class="swatch-dot" style="background:#0c0d12;border-color:#f43f85;"></span>
+              <div>
+                <strong>Carbon Dark</strong>
+                <small>#0C0D12 · High contrast</small>
+              </div>
+            </button>
+            <button type="button" class="swatch-btn" data-swatch-theme="espresso">
+              <span class="swatch-dot" style="background:#130f0c;border-color:#f59e0b;"></span>
+              <div>
+                <strong>Midnight Espresso</strong>
+                <small>#130F0C · Warm dark</small>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. TABBED WORKFLOW & ARCHITECTURE REFERENCE -->
+      <section id="workflow" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">How It Works</span>
+            <h2>Clean architecture from share sheet to offline Library</h2>
+          </div>
+
+          <div class="shortcut-panel">
+            <div class="tab-row" role="tablist">
+              <button type="button" class="tab-btn active" data-tab="tab-share">Share Sheet Flow</button>
+              <button type="button" class="tab-btn" data-tab="tab-api">API &amp; Isolation</button>
+              <button type="button" class="tab-btn" data-tab="tab-checks">Offline Checks</button>
+            </div>
+
+            <div id="tab-share" class="tab-pane active">
+              <div class="ref-grid">
+                <div class="ref-item"><code>1. Share</code><span>Open an authorized Reel or post in Instagram → Share → More → InstaGrab.</span></div>
+                <div class="ref-item"><code>2. Preview</code><span>Single items queue immediately with Quick Grab; carousels open the slide picker.</span></div>
+                <div class="ref-item"><code>3. Transfer</code><span>Background <code>URLSession</code> downloads directly from the HTTPS media link.</span></div>
+                <div class="ref-item"><code>4. Keep</code><span>Stored in your offline Library and optionally auto-exported via add-only Photos access.</span></div>
+              </div>
+            </div>
+
+            <div id="tab-api" class="tab-pane">
+              <div class="ref-grid">
+                <div class="ref-item"><code>RapidAPI Host</code><span><code>instagram-scraper-api2.p.rapidapi.com</code> over HTTPS only.</span></div>
+                <div class="ref-item"><code>Keychain</code><span>Stored with <code>WhenUnlockedThisDeviceOnly</code> and shared via App Group.</span></div>
+                <div class="ref-item"><code>CDN Boundary</code><span><code>X-RapidAPI-Key</code> is never sent to media CDN hosts.</span></div>
+                <div class="ref-item"><code>No Proxy</code><span>Zero backend servers, zero localhost daemons, zero telemetry.</span></div>
+              </div>
+            </div>
+
+            <div id="tab-checks" class="tab-pane">
+              <div class="ref-grid">
+                <div class="ref-item"><code>verify.py</code><span>Checks icon format (1024px RGB), plists, entitlements, API routes, and 10 link patterns.</span></div>
+                <div class="ref-item"><code>core-checks</code><span>Compiles &amp; runs Swift tests in WSL against offline JSON fixtures (0 quota used).</span></div>
+                <div class="ref-item"><code>IPA Audit</code><span>Verifies packaged <code>AppIcon.png</code>, extension plist, and shared App Group match.</span></div>
+                <div class="ref-item"><code>Zero Quota</code><span>Run <code>.\Build-InstaGrab.ps1 -CheckOnly</code> anytime without API calls.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. COMPARISON TABLE -->
+      <section id="compare" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">Comparison</span>
+            <h2>Why native InstaGrab beats web downloaders</h2>
+          </div>
+
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Capability</th>
+                  <th>InstaGrab (iOS)</th>
+                  <th>Ad Web Downloaders</th>
+                  <th>Generic Shortcuts</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Native Share Extension + Quick Grab</td>
+                  <td class="yes">Yes</td>
+                  <td class="no">Copy/paste in Safari</td>
+                  <td class="partial">Fragile</td>
+                </tr>
+                <tr>
+                  <td>Carousel slide-by-slide picker</td>
+                  <td class="yes">Yes</td>
+                  <td class="partial">Manual per link</td>
+                  <td class="no">Dumps all</td>
+                </tr>
+                <tr>
+                  <td>Offline Library + filmstrip viewer</td>
+                  <td class="yes">Yes</td>
+                  <td class="no">No</td>
+                  <td class="no">No</td>
+                </tr>
+                <tr>
+                  <td>Add-only Photos permission</td>
+                  <td class="yes">Yes</td>
+                  <td class="no">Browser downloads</td>
+                  <td class="partial">Full Photos</td>
+                </tr>
+                <tr>
+                  <td>Ads, popups, or tracking</td>
+                  <td class="yes">Zero</td>
+                  <td class="no">Heavy ads</td>
+                  <td class="partial">Varies</td>
+                </tr>
+                <tr>
+                  <td>Open source &amp; verifiable</td>
+                  <td class="yes">Apache 2.0</td>
+                  <td class="no">Closed</td>
+                  <td class="partial">Scripts only</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. BUILD & PRIVACY -->
+      <section id="build" class="section">
+        <div class="container build-grid">
+          <div class="build-card">
+            <span class="feature-tag">Build &amp; Sideload from Windows</span>
+            <h3>One PowerShell command via WSL + xtool</h3>
+            <p data-release-status>Latest version: v1.0.1 (build 3) · iOS 17+ · Apache 2.0</p>
+            <pre class="code-block">git clone https://github.com/theshubzworld/InstaGrab-iOS.git
+cd InstaGrab-iOS
+.\Build-InstaGrab.ps1 -Install</pre>
+            <p class="small-note">
+              Compiles and runs offline Swift tests in WSL, builds <code>xtool\InstaGrabApp.ipa</code>,
+              verifies entitlements &amp; App Group, and installs via the Windows USB relay on port 27015.
+            </p>
+          </div>
+
+          <div class="build-card">
+            <span class="feature-tag">Privacy &amp; Permissions</span>
+            <h3>Your key, your device, your media</h3>
+            <ul class="feature-bullets">
+              <li>Zero mandatory accounts, subscriptions, or analytics.</li>
+              <li>RapidAPI key stored solely in iOS Keychain — never sent to media CDNs.</li>
+              <li>Add-only Photos access — InstaGrab never reads your Photo Library.</li>
+              <li>Use only for media you own or have permission to save.</li>
+            </ul>
+            <div style="margin-top:16px;">
+              <a
+                href="https://github.com/theshubzworld/InstaGrab-iOS"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-secondary btn-sm"
+              >
+                Read Full Setup in README
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. MORE APPS BY SHUBZ WORLD -->
+      <section id="more-apps" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">Shubz World Suite</span>
+            <h2>More Apps by Shubz World</h2>
+            <p>Local-first, zero-bloat iOS and Windows apps built with the same craft.</p>
+          </div>
+
+          <div class="more-apps-stack">
+            <!-- Reword -->
+            <div class="more-app-card">
+              <div class="more-app-left">
+                <img src="./assets/reword-icon-128.png" alt="Reword icon" class="more-app-icon" width="64" height="64" />
+                <div class="more-app-info">
+                  <div class="more-app-title-row">
+                    <h3>Reword</h3>
+                    <span class="feature-tag">AI Keyboard · iOS 17+</span>
+                    <span class="feature-tag" style="color: #7c3aed;">20 Actions + Voice</span>
+                  </div>
+                  <p>
+                    Type. Fix. Humanize. Reply. Full daily QWERTY iPhone keyboard with 20 writing
+                    actions, 4 studio themes, voice note transcription, and 9 BYOK AI providers.
+                  </p>
+                  <div class="more-app-pills">
+                    <span>Full QWERTY</span>
+                    <span>9 BYOK Providers</span>
+                    <span>4 Studio Themes</span>
+                  </div>
+                </div>
+              </div>
+              <div class="more-app-actions">
+                <a href="https://theshubzworld.github.io/Reword-iOS/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Visit Reword Website</a>
+                <a href="https://github.com/theshubzworld/Reword-iOS" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub Repo</a>
+              </div>
+            </div>
+
+            <!-- ComfiO -->
+            <div class="more-app-card">
+              <div class="more-app-left">
+                <img src="./assets/comfio-icon-128.png" alt="ComfiO icon" class="more-app-icon" width="64" height="64" />
+                <div class="more-app-info">
+                  <div class="more-app-title-row">
+                    <h3>ComfiO</h3>
+                    <span class="feature-tag">ComfyUI Studio OS · Windows 10 / 11</span>
+                    <span class="feature-tag" style="color: #7254df;">Multi-Build + Vault</span>
+                  </div>
+                  <p>
+                    Connect. Launch. Manage. Create. Local-first Windows hub for multiple ComfyUI
+                    builds, shared multi-drive model folders, and versioned Workflow Vaults.
+                  </p>
+                  <div class="more-app-pills">
+                    <span>Multi-Build Switcher</span>
+                    <span>Workflow Vault</span>
+                    <span>Model Scanner</span>
+                  </div>
+                </div>
+              </div>
+              <div class="more-app-actions">
+                <a href="https://theshubzworld.github.io/ComfiO/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Visit ComfiO Website</a>
+                <a href="https://github.com/theshubzworld/ComfiO" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub Repo</a>
+              </div>
+            </div>
+
+            <!-- WinMaid -->
+            <div class="more-app-card">
+              <div class="more-app-left">
+                <img src="./assets/winmaid-icon-128.png" alt="WinMaid icon" class="more-app-icon" width="64" height="64" />
+                <div class="more-app-info">
+                  <div class="more-app-title-row">
+                    <h3>WinMaid</h3>
+                    <span class="feature-tag">Storage Caretaker · Windows 10 / 11</span>
+                  </div>
+                  <p>
+                    Inspect daily. Tidy safely. Free C:. Explains AppData bloat, sweeps safe caches,
+                    offloads AI models via NTFS junctions, and finds exact duplicates.
+                  </p>
+                  <div class="more-app-pills">
+                    <span>AppData X-Ray</span>
+                    <span>NTFS Offloader</span>
+                    <span>BLAKE2b Dedup</span>
+                  </div>
+                </div>
+              </div>
+              <div class="more-app-actions">
+                <a href="https://theshubzworld.github.io/WinMaid/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Visit WinMaid Website</a>
+                <a href="https://github.com/theshubzworld/WinMaid" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub Repo</a>
+              </div>
+            </div>
+
+            <!-- SliceRing -->
+            <div class="more-app-card">
+              <div class="more-app-left">
+                <img src="./assets/slicering-icon-128.png" alt="SliceRing icon" class="more-app-icon" width="64" height="64" />
+                <div class="more-app-info">
+                  <div class="more-app-title-row">
+                    <h3>SliceRing</h3>
+                    <span class="feature-tag">Radial File Action Wheel · Windows</span>
+                  </div>
+                  <p>
+                    Hold. Spin. Done. Hold Space on any file in Explorer for a radial wheel of 35+
+                    instant local actions with real compression measurements.
+                  </p>
+                  <div class="more-app-pills">
+                    <span>35+ Actions</span>
+                    <span>Real Output Bytes</span>
+                    <span>Offline First</span>
+                  </div>
+                </div>
+              </div>
+              <div class="more-app-actions">
+                <a href="https://theshubzworld.github.io/SliceRing/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Visit SliceRing Website</a>
+                <a href="https://github.com/theshubzworld/SliceRing" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub Repo</a>
+              </div>
+            </div>
+
+            <!-- ShutDaCut -->
+            <div class="more-app-card">
+              <div class="more-app-left">
+                <img src="./assets/shutdacut-icon-128.png" alt="ShutDaCut icon" class="more-app-icon" width="64" height="64" />
+                <div class="more-app-info">
+                  <div class="more-app-title-row">
+                    <h3>ShutDaCut</h3>
+                    <span class="feature-tag">AI Video Editor · Windows</span>
+                  </div>
+                  <p>
+                    Cut. Caption. Grade. Upscale. Local-first video editor with AI auto-captions,
+                    silence removal, LUT color grading, and GPU export.
+                  </p>
+                  <div class="more-app-pills">
+                    <span>GPU Export</span>
+                    <span>Auto-Captions</span>
+                    <span>Smart Mask</span>
+                  </div>
+                </div>
+              </div>
+              <div class="more-app-actions">
+                <a href="https://theshubzworld.github.io/ShutDaCut/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Visit ShutDaCut Website</a>
+                <a href="https://github.com/theshubzworld/ShutDaCut" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub Repo</a>
+              </div>
+            </div>
+
+            <!-- RecordME -->
+            <div class="more-app-card">
+              <div class="more-app-left">
+                <img src="./assets/recordme-icon-128.png" alt="RecordME icon" class="more-app-icon" width="64" height="64" />
+                <div class="more-app-info">
+                  <div class="more-app-title-row">
+                    <h3>RecordME</h3>
+                    <span class="feature-tag">Screen &amp; OCR Studio · Windows</span>
+                  </div>
+                  <p>
+                    Record. Snap. Annotate. Extract text. Fast screen recorder, screenshot editor,
+                    and instant local OCR studio for Windows.
+                  </p>
+                  <div class="more-app-pills">
+                    <span>Screen Capture</span>
+                    <span>Instant OCR</span>
+                    <span>Annotations</span>
+                  </div>
+                </div>
+              </div>
+              <div class="more-app-actions">
+                <a href="https://theshubzworld.github.io/RecordME/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Visit RecordME Website</a>
+                <a href="https://github.com/theshubzworld/RecordME" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub Repo</a>
+              </div>
+            </div>
+
+            <!-- OwliO -->
+            <div class="more-app-card">
+              <div class="more-app-left">
+                <img src="./assets/owlio-icon-128.png" alt="OwliO icon" class="more-app-icon" width="64" height="64" />
+                <div class="more-app-info">
+                  <div class="more-app-title-row">
+                    <h3>OwliO</h3>
+                    <span class="feature-tag">Voice Dictation · Windows</span>
+                  </div>
+                  <p>
+                    Speak naturally. Watch it appear anywhere. Local-first Whisper voice dictation
+                    with instant typing into any Windows app.
+                  </p>
+                  <div class="more-app-pills">
+                    <span>Local Whisper</span>
+                    <span>Global Hotkey</span>
+                    <span>Zero Cloud</span>
+                  </div>
+                </div>
+              </div>
+              <div class="more-app-actions">
+                <a href="https://theshubzworld.github.io/OwliO/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Visit OwliO Website</a>
+                <a href="https://github.com/theshubzworld/OwliO" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub Repo</a>
+              </div>
+            </div>
+
+            <!-- LiftDaFrame -->
+            <div class="more-app-card">
+              <div class="more-app-left">
+                <img src="./assets/liftdaframe-icon-128.png" alt="LiftDaFrame icon" class="more-app-icon" width="64" height="64" />
+                <div class="more-app-info">
+                  <div class="more-app-title-row">
+                    <h3>LiftDaFrame</h3>
+                    <span class="feature-tag">Frame Extractor · Windows</span>
+                  </div>
+                  <p>
+                    Scrub, inspect, and extract crisp lossless still frames from any video locally.
+                  </p>
+                  <div class="more-app-pills">
+                    <span>Lossless Stills</span>
+                    <span>Frame Accurate</span>
+                    <span>Offline</span>
+                  </div>
+                </div>
+              </div>
+              <div class="more-app-actions">
+                <a href="https://theshubzworld.github.io/LiftDaFrame/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Visit LiftDaFrame Website</a>
+                <a href="https://github.com/theshubzworld/LiftDaFrame" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub Repo</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. BOTTOM CTA -->
+      <section class="cta-banner">
+        <div class="container cta-inner">
+          <div>
+            <h2>Keep your saves clean &amp; offline.</h2>
+            <p>100% open source under Apache 2.0. Built for iOS 17+ with SwiftUI and xtool.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="https://github.com/theshubzworld/InstaGrab-iOS" target="_blank" rel="noopener" class="btn btn-primary">
+              View on GitHub
+            </a>
+            <a href="https://buymeacoffee.com/shubzworld" target="_blank" rel="noopener" class="btn btn-coffee">
+              Buy Me a Coffee
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MAKER FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="maker-credit">
+          <img
+            src="https://avatars.githubusercontent.com/u/176368083?v=4&s=64"
+            alt="Shubz World avatar"
+            width="32"
+            height="32"
+            class="maker-avatar"
+          />
+          <span>
+            Made by <strong>Shubz World</strong> · Licensed under
+            <a href="https://github.com/theshubzworld/InstaGrab-iOS/blob/main/LICENSE" target="_blank" rel="noopener" style="text-decoration:underline;">Apache 2.0</a>
+          </span>
+        </div>
+
+        <div class="social-pills">
+          <a href="https://buymeacoffee.com/shubzworld" target="_blank" rel="noopener" class="social-pill coffee">Buy Me a Coffee</a>
+          <a href="https://theinstadna.com" target="_blank" rel="noopener" class="social-pill">theinstadna.com</a>
+          <a href="https://github.com/theshubzworld" target="_blank" rel="noopener" class="social-pill">@theshubzworld</a>
+          <a href="https://instagram.com/theinstadna" target="_blank" rel="noopener" class="social-pill">@theinstadna</a>
+          <a href="https://instagram.com/shubz.ai.labs" target="_blank" rel="noopener" class="social-pill">@shubz.ai.labs</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./app.js?v=1"></script>
+  </body>
+</html>

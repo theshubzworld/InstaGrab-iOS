@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Pure transparent IG Stamp mark (no square box) -->
+  <g transform="translate(8,8) scale(0.955)">
+    <g transform="rotate(-7 242 246)">
+      <rect x="86" y="90" width="312" height="312" rx="88" fill="#E11D74" stroke="#181920" stroke-width="28" stroke-linejoin="round"/>
+      <!-- Subtle tactile top highlight arc -->
+      <path d="M 150 116 H 334" fill="none" stroke="#FF75B0" stroke-width="10" stroke-linecap="round" opacity="0.45"/>
+      <!-- Inner cream viewfinder ring -->
+      <rect x="130" y="134" width="224" height="224" rx="62" fill="none" stroke="#FFFDF8" stroke-width="28"/>
+      <!-- Big glossy dark lens eye -->
+      <circle cx="242" cy="246" r="56" fill="#181920" stroke="#FFFDF8" stroke-width="22"/>
+      <circle cx="226" cy="230" r="14" fill="#FFFDF8"/>
+      <!-- Amber flash pip -->
+      <circle cx="306" cy="182" r="18" fill="#F59E0B" stroke="#181920" stroke-width="8"/>
+    </g>
+    <!-- Chunky floating download sticker badge bottom-right -->
+    <circle cx="378" cy="378" r="88" fill="#FFFDF8" stroke="#181920" stroke-width="24"/>
+    <path d="M 378 332 V 412" fill="none" stroke="#181920" stroke-width="34" stroke-linecap="round"/>
+    <path d="M 338 378 L 378 418 L 418 378" fill="none" stroke="#181920" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 378 332 V 412" fill="none" stroke="#F59E0B" stroke-width="14" stroke-linecap="round"/>
+    <path d="M 338 378 L 378 418 L 418 378" fill="none" stroke="#F59E0B" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

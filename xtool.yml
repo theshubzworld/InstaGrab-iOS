@@ -1,0 +1,11 @@
+version: 1
+bundleID: com.shubzworld.instagrab
+product: InstaGrabApp
+infoPath: Support/App.plist
+entitlementsPath: Support/Shared.entitlements
+iconPath: Support/AppIcon.png
+extensions:
+  - product: InstaGrabShare
+    bundleID: com.shubzworld.instagrab.share
+    infoPath: Support/Share.plist
+    entitlementsPath: Support/Shared.entitlements
